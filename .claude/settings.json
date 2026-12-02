@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "model": "sonnet",
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Edit",
+      "Write",
+      "Bash(npm run:*)",
+      "Bash(npm test:*)",
+      "Bash(npm install:*)",
+      "Bash(npm ls:*)",
+      "Bash(npx vitest:*)",
+      "Bash(npx playwright:*)",
+      "Bash(npx vite:*)",
+      "Bash(firebase deploy:*)",
+      "Bash(npx firebase-tools deploy:*)",
+      "Bash(npx firebase-tools login:list)",
+      "Bash(npx firebase-tools projects:list)",
+      "Bash(node --version)",
+      "Bash(npm --version)",
+      "Bash(git --version)",
+      "Bash(claude --version)",
+      "Bash(xcode-select --install)",
+      "Bash(winget install OpenJS.NodeJS.LTS:*)",
+      "Bash(winget install Git.Git:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git init)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git revert:*)",
+      "Bash(ls:*)",
+      "Bash(dir:*)",
+      "Bash(pwd)",
+      "Bash(node .claude/hooks/travas.mjs:*)"
+    ],
+    "deny": [
+      "Read(./node_modules/**)",
+      "Bash(firebase logout:*)",
+      "Bash(npx firebase-tools logout:*)",
+      "Bash(firebase projects:delete:*)",
+      "Bash(firebase firestore:delete:*)",
+      "Bash(firebase hosting:disable:*)",
+      "Bash(rm -rf:*)",
+      "Bash(npm create:*)",
+      "Bash(npm init:*)",
+      "Bash(npx create-vite:*)",
+      "Bash(git push:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)",
+      "Bash(cat >:*)",
+      "Bash(cat >>:*)",
+      "Bash(cat <<:*)",
+      "Bash(tee:*)",
+      "Bash(sed -i:*)",
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "Bash(perl:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 || exit 0; node \"$CLAUDE_PROJECT_DIR/.claude/hooks/travas.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}

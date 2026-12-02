@@ -1,0 +1,50 @@
+# Projeto do AI First Day
+
+<!-- O /aifa:comecar escreve acima desta linha: o que é o projeto do aluno e a REGRA DE OURO dele. -->
+
+Esta pasta começa **vazia**: só tem o `.claude/` (os comandos `/aifa:` e as travas). Todo o app é construído aqui, ao vivo, por alguém que nunca programou, em 3 noites, pedindo com as próprias palavras e seguindo o loop do `/aifa:implementar`. Fale em português simples, sem jargão. Explique o que mudou NA TELA, não no código.
+
+## Stack (decidida: não pergunte)
+
+Vite + React (JavaScript, sem TypeScript), ícones `lucide-react`, fonte Inter. Login e dados no Firebase (Authentication com e-mail e senha, e Google; Cloud Firestore), publicado no Firebase Hosting, plano gratuito Spark: **sem Cloud Functions**, que pedem cartão.
+
+**O Firebase só é ligado na sexta, pelo `/aifa:last-day`**, com dois projetos: **dev** (teste) e **prod** (clientes de verdade). Até lá, o app roda em **modo local**: login e dados no navegador (localStorage), atrás da mesma camada de dados que depois fala com o Firebase. Testes: Vitest para as contas (`tests/unit`) e Playwright para a tela (`tests/e2e`), sempre no modo local.
+
+## A primeira tarefa cria o app
+
+Se ainda não existe `package.json`, o primeiro `/aifa:implementar` monta a base junto com o que foi pedido (normalmente a tela de Clientes):
+
+- **antes de tudo**, se ainda não tem ponto de retorno, salve um com o `.claude/` e o que já existe (`DESIGN.md`, `PLANO.md`);
+- o projeto Vite + React nesta pasta, **escrito arquivo por arquivo com as ferramentas de arquivo** (`package.json`, `vite.config.js`, `index.html`, `src/main.jsx`…) e depois `npm install`. **Nunca `npm create`, `npm init`, `create-vite` nem `--overwrite`**: eles esvaziam a pasta e apagam o `.claude/`. Dependências: `react`, `react-dom`, `lucide-react`, `firebase`; para desenvolver, `vite`, `@vitejs/plugin-react`, `vitest`, `jsdom`, `@playwright/test` (depois `npx playwright install chromium`; no Linux, `npx playwright install --with-deps chromium`);
+- os scripts: `npm run dev` (abre o app), `npm test` (contas), `npm run test:tela` (tela, a 1440 e 430 de largura) e `npm run build`;
+- `src/servicos/`: a camada de dados. As telas usam só `colecao('nome')` e `useColecao('nome', uid)` (antes do login, `uid` é `'local'`; quando o login chegar, os dados da conta passam a ficar separados por conta). Sem configuração do Firebase, ela usa o navegador; com configuração, usa o Firestore em `usuarios/{uid}/{colecao}`;
+- `src/firebaseConfig.js` com os valores vazios (preenchidos no `/aifa:ligar-nuvem`);
+- **sem login ainda**: o app abre direto na primeira tela. O login entra quando o aluno pedir (na aula, é o último pedido da noite 1): simulado no navegador, e-mail e senha, cada conta vendo só os seus dados;
+- `src/regras.js`: as contas e decisões, só funções puras, cada uma com teste;
+- `.gitignore` com `node_modules`, `dist`, `test-results` e `.firebase`.
+
+## O desenho e o plano
+
+- `DESIGN.md`: o design que o aluno aprovou no Claude Design. Siga à risca: cores, espaçamento, hierarquia, estados vazios. **Duas visões de verdade**: computador com barra lateral fixa e conteúdo em várias colunas; celular com navegação embaixo e cartões empilhados. Nunca a coluna do celular centralizada no computador. Sem `DESIGN.md`, faça um visual limpo e avise o aluno.
+- `PLANO.md`: as decisões do planejamento, o modelo de dados e as tarefas em ordem. O `/aifa:planejar` escreve. Pedido "implementa a tarefa N" = a tarefa N do PLANO, nada além.
+
+## Como se constrói
+
+Toda tarefa de construção segue o loop do `/aifa:implementar` (`.claude/commands/aifa/implementar.md`), mesmo quando o pedido vem sem o comando ("implementa a tarefa 2"): leia esse arquivo e siga: entender, combinar o pronto, testar antes, construir, conferir, salvar, resumir. Os critérios do aluno ficam no `CRITERIOS.md`.
+
+## Modelo de dados
+
+Decidido no planejamento e escrito no `PLANO.md`. Use exatamente os nomes de lá. Datas são texto `"AAAA-MM-DD"`. Valores em dinheiro são CENTAVOS (número inteiro). Na nuvem, tudo fica em `usuarios/{uid}/{colecao}`, e o `firestore.rules` só deixa cada conta ler e gravar o que é dela.
+
+## Regras
+
+1. Português do Brasil em tudo: telas, mensagens, nomes dos testes e respostas.
+2. Não apagar dados. Nunca limpe o localStorage, nunca apague coleções, `CRITERIOS.md`, `PLANO.md` ou `src/firebaseConfig.js`. Apagar na tela pede confirmação. Nada de `firebase logout`, `rm -rf` ou `git reset --hard`.
+3. Depois de mudar uma regra ou uma conta (`src/regras.js`), rode `npm test` e mostre o que passou.
+4. Para criar ou mudar arquivo do app, use sempre as ferramentas de criar e editar arquivo (um arquivo por vez). Nunca grave arquivo pelo terminal (cat, echo, heredoc, sed, python ou script). A exceção é o `npm install`. Nunca `npm create`, `npm init` ou `--overwrite`: apagam a pasta.
+5. Não rode `npm run dev`: o aluno deixa ele aberto em outro terminal. Para conferir a tela, rode o teste de tela. Se a tela do aluno não mudar, diga: "aperte F5; se continuar igual, clique no terminal do npm run dev, aperte Ctrl+C e rode npm run dev de novo".
+6. Pedido pequeno, mudança pequena. Não reescreva o que funciona e não acrescente o que não foi pedido.
+7. **Git só desta pasta.** Antes de qualquer `git commit`, confira com `git rev-parse --show-toplevel`: se a resposta não for esta pasta, NÃO faça commit lá; rode `git init` aqui dentro primeiro. Nunca `git push`.
+8. Nada que custe dinheiro ou peça cartão (Cloud Functions, plano Blaze, API paga de WhatsApp). WhatsApp é sempre um link `wa.me` com a mensagem pronta.
+9. Termine em até 4 linhas: o que mudou e como conferir na tela. No comando `/aifa:implementar`, o fim é o bloco de resumo dela.
+10. **A segurança (git) trabalha calada até a sexta.** Salve os pontos de retorno sempre, como o loop manda, mas sem explicar git, commit ou ponto de retorno ao aluno: no resumo, só "Salvo: sim". O assunto é apresentado na sexta. Se ele perguntar antes, responda em uma frase ("eu guardo uma cópia de cada passo que funcionou, para a gente poder voltar") e siga.
