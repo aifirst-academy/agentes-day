@@ -25,7 +25,7 @@ Se ainda não existe `package.json`, o primeiro `/aifa:implementar` monta a base
 
 ## O desenho e o plano
 
-- `DESIGN.md`: o design que o aluno aprovou no Claude Design. Siga à risca: cores, espaçamento, hierarquia, estados vazios. **Duas visões de verdade**: computador com barra lateral fixa e conteúdo em várias colunas; celular com navegação embaixo e cartões empilhados. Nunca a coluna do celular centralizada no computador. Sem `DESIGN.md`, faça um visual limpo e avise o aluno.
+- `DESIGN.md` e a pasta `design/`: o design que o aluno aprovou no Claude Design (o `/aifa:design` traz os dois). Antes de construir uma tela, abra a tela correspondente em `design/` e copie o visual; siga à risca: cores, espaçamento, hierarquia, estados vazios. **Duas visões de verdade**: computador com barra lateral fixa e conteúdo em várias colunas; celular com navegação embaixo e cartões empilhados. Nunca a coluna do celular centralizada no computador. Sem `DESIGN.md`, faça um visual limpo e avise o aluno.
 - `PLANO.md`: as decisões do planejamento, o modelo de dados e as tarefas em ordem. O `/aifa:planejar` escreve. Pedido "implementa a tarefa N" = a tarefa N do PLANO, nada além.
 
 ## Como se constrói
