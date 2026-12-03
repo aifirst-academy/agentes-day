@@ -15,7 +15,7 @@ Os ambientes (mostre isto no começo, numa tabela):
 
 **1. Conta.** Abra https://console.firebase.google.com (`open` no Mac, `start` no Windows). Peça para eu conferir no canto de cima qual conta Google está ativa e trocar se não for a que eu quero usar.
 
-**2. O projeto.** Crie `<nome>-prod` (um nome curto do app; o fim `-prod` deixa espaço para um `-dev` no futuro): "Criar projeto", **sem** Google Analytics, plano gratuito Spark (se pedir cartão, pare). Nele:
+**2. O projeto.** Crie `<nome>-prod` (um nome curto do app; o fim `-prod` deixa espaço para um `-dev` no futuro): "Criar projeto", **sem** Google Analytics, comece no plano gratuito Spark; se o Firebase pedir para subir para o plano Blaze (pede cartão), pode subir: o uso deste app fica dentro da cota gratuita e o custo é zero. Logo depois de subir, me guie para criar um alerta de orçamento de R$ 5 (console do Google Cloud > Faturamento > Orçamentos e alertas), para eu ser avisado se algum dia passar disso. Nele:
    - Authentication > Começar > ative **E-mail/senha** e **Google**;
    - Firestore Database > Criar banco de dados > região **southamerica-east1 (São Paulo)**, modo **produção**;
    - engrenagem > Configurações do projeto > Seus apps > `</>` > um apelido, **sem** marcar Hosting > me peça para colar o bloco `firebaseConfig`.
