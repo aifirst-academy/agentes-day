@@ -3,6 +3,8 @@ description: Atualiza os agentes do AI First Day (comandos /aifa:, travas) para 
 ---
 Quero atualizar os agentes desta pasta para a versão mais nova do GitHub, sem perder nada do meu projeto.
 
+Antes de começar, me avise em uma linha: "Vou pedir licença para gravar na pasta .claude: responda Yes em cada pedido." (o Claude Code sempre pede permissão para mexer em `.claude/`).
+
 1. **Baixe a versão nova na pasta escondida `.aifa-update/`, aqui dentro** (ela nunca vai para o seu app nem para o ponto de retorno):
    - se `.gitignore` não tem a linha `.aifa-update/`, acrescente;
    - se `.aifa-update/` não existe: `git clone --depth 1 https://github.com/aifirst-academy/agentes-day .aifa-update`;
