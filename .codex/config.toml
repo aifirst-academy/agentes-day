@@ -1,0 +1,5 @@
+# Codex neste projeto (AI First Day).
+# O sandbox do Codex deixa .git e .agents só para leitura; com o revisor automático ("Approve for me"),
+# ele pode salvar os pontos de retorno (git commit) e atualizar as skills, e ainda barra o que for arriscado.
+# Vale quando a pasta é confiável ("Trust and continue" na primeira vez que abre o codex aqui).
+approvals_reviewer = "auto_review"

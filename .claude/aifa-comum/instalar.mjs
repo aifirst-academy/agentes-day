@@ -7,9 +7,11 @@
 // Os comandos originais do Claude Code (.claude/commands/aifa/*.md) não são tocados: cada um
 // ganha uma skill do Codex em .agents/skills/aifa-<nome>/SKILL.md, que manda ler o original.
 // O AGENTS.md (que o Codex lê) ganha um bloco marcado com as regras; o resto dele é preservado.
+// O .codex/config.toml liga o "Approve for me" do Codex neste projeto: o sandbox dele deixa .git e
+// .agents só para leitura, e sem isso o Codex não consegue salvar os pontos de retorno (git commit).
 // Rode da raiz do projeto (a pasta que tem .claude/). Só usa Node, sem dependências.
 
-import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, readlinkSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, readlinkSync, realpathSync, rmSync, unlinkSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { homedir } from 'node:os'
 import { isAbsolute, join, relative, resolve } from 'node:path'
@@ -19,6 +21,8 @@ const soConferir = process.argv.includes('--conferir')
 const CMDS = join(raiz, '.claude', 'commands', 'aifa')
 const SKILLS = join(raiz, '.agents', 'skills')
 const AGENTS = join(raiz, 'AGENTS.md')
+const CODEX_CFG = join(raiz, '.codex', 'config.toml')
+const REVISOR = 'approvals_reviewer = "auto_review"'
 const MARCA = 'gerado por .claude/aifa-comum/instalar.mjs'
 const INICIO = '<!-- aifa:inicio (gerado por .claude/aifa-comum/instalar.mjs; o resto deste arquivo é seu) -->'
 const FIM = '<!-- aifa:fim -->'
@@ -69,6 +73,7 @@ O que a pessoa escreveu depois de \`$${c.skill}\` é o pedido (o \`$ARGUMENTS\` 
 - **Perguntas.** Onde o fluxo manda perguntar "pela AskUserQuestion", pergunte no chat, uma pergunta por vez, com as opções numeradas e a recomendada primeiro, marcada "(Recomendado)".
 - **Desenho.** As ferramentas de artifact do claude.ai (\`guide\`, \`create_from_type\`, \`read_artifact\`...) não existem no Codex. No \`$aifa-design\`, siga o caminho "sem as ferramentas de artifact" (o pedido para claude.ai › Artifacts › Design). Para ler um desenho que está num link do claude.ai, peça o arquivo baixado.
 - **Travas.** \`.claude/settings.json\` e o hook \`.claude/hooks/travas.mjs\` são do Claude Code: o Codex não carrega esses arquivos, então **nada é bloqueado automaticamente aqui**. Nunca diga que as travas estão ativas no Codex. Siga-as como regra (estão no \`AGENTS.md\`), mesmo se pedirem. Onde o fluxo confere as travas, diga: "Travas [como regra: no Codex não há bloqueio automático]".
+- **Sandbox do Codex.** Ele deixa \`.git\` e \`.agents/\` só para leitura. Quem libera os pontos de retorno (\`git init\`, \`git add\`, \`git commit\`) e o instalador é o \`.codex/config.toml\` deste projeto (\`approvals_reviewer = "auto_review"\`, o "Approve for me"), que só vale com a pasta confiável. Se mesmo assim der "Operation not permitted": peça para a pessoa digitar \`/permissions\` e escolher **Approve for me**, e tente de novo; se não der, mostre o comando para ela rodar com \`!\` na frente (ex.: \`!git init\`). Nunca diga "Salvo: sim" sem o commit ter dado certo.
 - **Coisas só do Claude Code.** Pedidos de licença para gravar em \`.claude/\`, \`/model\`, \`/usage\`, \`/login\` e "\`/exit\` e abra \`claude\` de novo" são do Claude Code. No Codex, para recarregar as skills, saia (\`/quit\`) e abra \`codex\` de novo nesta pasta.
 - **Atualizar.** Depois de trocar arquivos de \`.claude/\` (no \`$aifa-update\`), rode \`node .claude/aifa-comum/instalar.mjs\`: ele refaz as skills do Codex a partir dos comandos novos e confere tudo. Não diga que as skills foram atualizadas sem ver o resultado dele.
 `
@@ -110,7 +115,7 @@ if (!soConferir) {
   for (const c of comandos) {
     const pasta = join(SKILLS, c.skill)
     if (existsSync(pasta) || isLink(pasta)) {
-      if (lstatSync(pasta).isSymbolicLink()) rmSync(pasta) // atalho de instalação antiga: vira pasta de verdade
+      if (lstatSync(pasta).isSymbolicLink()) unlinkSync(pasta) // atalho de instalação antiga: vira pasta de verdade
     }
     mkdirSync(pasta, { recursive: true })
     const destino = join(pasta, 'SKILL.md')
@@ -128,6 +133,11 @@ if (!soConferir) {
   const i = agents.indexOf(INICIO), j = agents.indexOf(FIM)
   const novoAgents = i >= 0 && j > i ? agents.slice(0, i) + bloco + agents.slice(j + FIM.length) : (agents ? agents.trimEnd() + '\n\n' : '') + bloco + '\n'
   if (novoAgents !== agents) { writeFileSync(AGENTS, novoAgents); gravados.push('AGENTS.md') }
+  if (!existsSync(CODEX_CFG)) {
+    mkdirSync(join(raiz, '.codex'), { recursive: true })
+    writeFileSync(CODEX_CFG, `# Codex neste projeto (AI First Day).\n# O sandbox do Codex deixa .git e .agents só para leitura; com o revisor automático ("Approve for me"),\n# ele pode salvar os pontos de retorno (git commit) e atualizar as skills, e ainda barra o que for arriscado.\n# Vale quando a pasta é confiável ("Trust and continue" na primeira vez que abre o codex aqui).\n${REVISOR}\n`)
+    gravados.push('.codex/config.toml')
+  }
 }
 
 function isLink(p) { try { return lstatSync(p).isSymbolicLink() } catch { return false } }
@@ -173,6 +183,9 @@ else {
   for (const c of comandos) if (!a.includes(`$${c.skill}`)) problemas.push(`o AGENTS.md não lista $${c.skill}`)
   if (absoluto.test(a.slice(a.indexOf(INICIO)))) problemas.push('o bloco do AGENTS.md tem caminho absoluto desta máquina')
 }
+// .codex/config.toml
+if (!existsSync(CODEX_CFG)) problemas.push('falta .codex/config.toml (sem ele o Codex não salva os pontos de retorno)')
+else if (!/^\s*approvals_reviewer\s*=\s*"auto_review"/m.test(readFileSync(CODEX_CFG, 'utf8'))) avisos.push(`.codex/config.toml existe mas não tem ${REVISOR}: sem isso o Codex não salva os pontos de retorno (o sandbox deixa .git só para leitura). Acrescente essa linha, ou use /permissions > Approve for me em cada sessão.`)
 // atalhos de instalação antiga, fora do projeto
 for (const base of [join(homedir(), '.codex', 'skills'), join(homedir(), '.agents', 'skills')]) {
   if (!existsSync(base)) continue
@@ -199,7 +212,7 @@ if (codex.error || codex.status !== 0) {
 const ok = (b) => (b ? '[ok]' : '[falta]')
 console.log(`\nAgentes do AI First Day para o Codex, em ${raiz}\n`)
 if (!soConferir) console.log(gravados.length ? `Gravei: ${gravados.length} arquivo(s) (${gravados.slice(0, 3).join(', ')}${gravados.length > 3 ? '...' : ''})` : 'Nada a gravar: já estava em dia.')
-console.log(`\n1. Arquivos instalados ${ok(!problemas.length)}: ${comandos.length} comandos do Claude (.claude/commands/aifa, intactos), ${comandos.length} skills do Codex (.agents/skills/aifa-*), AGENTS.md com as regras.`)
+console.log(`\n1. Arquivos instalados ${ok(!problemas.length)}: ${comandos.length} comandos do Claude (.claude/commands/aifa, intactos), ${comandos.length} skills do Codex (.agents/skills/aifa-*), AGENTS.md com as regras, .codex/config.toml.`)
 for (const p of problemas) console.log(`   - ${p}`)
 if (!reconhecimento.feito) {
   console.log(`\n2. Skill reconhecida pelo Codex [não conferido]: ${reconhecimento.motivo}. Abra o codex nesta pasta e digite $aifa- para ver a lista.`)
@@ -212,7 +225,7 @@ if (!reconhecimento.feito) {
 for (const a of avisos) console.log(`   aviso: ${a}`)
 console.log(`\n3. Travas: no Claude Code elas bloqueiam sozinhas (.claude/settings.json). No Codex esse arquivo não é carregado, então nada é bloqueado automaticamente: as travas viram regras no AGENTS.md, que o Codex lê.`)
 console.log(`\nComo começar:
-  - Codex: abra \`codex\` nesta pasta e digite $aifa-setup (depois $aifa-comecar). Digitar $ mostra a lista; /skills também.
+  - Codex: abra \`codex\` nesta pasta, escolha "Trust and continue" e digite $aifa-setup (depois $aifa-comecar). Digitar $ mostra a lista; /skills também.
     Não apareceu? Saia (/quit) e abra \`codex\` de novo nesta pasta.
   - Claude Code: abra \`claude\` nesta pasta e digite /aifa:setup (depois /aifa:comecar).`)
 process.exit(problemas.length ? 1 : 0)
