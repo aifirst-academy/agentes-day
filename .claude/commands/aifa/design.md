@@ -20,6 +20,8 @@ Primeiro veja o que é isso.
 
 Monte o pedido que eu vou colar no Design do Claude. Não desenhe nada aqui. Eu posso rodar isto logo depois do `/aifa:planejar`, sem escrever nada: o plano já diz quais telas existem.
 
+Se já existe `DESIGN.md` e o plano ganhou uma tela nova ou mudou uma tela (ideia nova), monte o pedido só dessas telas, pedindo para seguir o mesmo visual do desenho que já existe, e pule a pergunta sobre a cara do app.
+
 1. Leia o `PLANO.md` (as telas, na ordem das tarefas, e o que cada uma mostra) e o `CONTEXT.md` (o meu negócio). Sem `PLANO.md`, diga: "rode `/aifa:planejar` antes" e pare.
 2. **Pergunte só o que falta sobre a cara do app**, uma pergunta por vez, pela ferramenta AskUserQuestion, com a opção recomendada primeiro ("(Recomendado)" e o porquê). No máximo 5 perguntas, e pule as que eu já respondi acima ou que o plano já responde. Os assuntos:
    - o nome do app (sugira um a partir do negócio);

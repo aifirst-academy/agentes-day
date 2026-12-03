@@ -28,6 +28,14 @@ Se ainda não existe `package.json`, o primeiro `/aifa:implementar` monta a base
 - `DESIGN.md` e a pasta `design/`: o design que o aluno aprovou no Claude Design (o `/aifa:design` traz os dois). Antes de construir uma tela, abra a tela correspondente em `design/` e copie o visual; siga à risca: cores, espaçamento, hierarquia, estados vazios. **Duas visões de verdade**: computador com barra lateral fixa e conteúdo em várias colunas; celular com navegação embaixo e cartões empilhados. Nunca a coluna do celular centralizada no computador. Sem `DESIGN.md`, faça um visual limpo e avise o aluno.
 - `PLANO.md`: as decisões do planejamento, o modelo de dados e as tarefas em ordem. O `/aifa:planejar` escreve. Pedido "implementa a tarefa N" = a tarefa N do PLANO, nada além.
 
+## Ideia nova no meio do caminho
+
+Quando eu trouxer uma ideia que não está no `PLANO.md` (no meio da conversa, sem comando, ou dentro de um `/aifa:implementar`), não saia construindo: **planeje antes, como manda o `/aifa:planejar` no modo "ideia nova"** (`.claude/commands/aifa/planejar.md`). Ele decide com você se a ideia é:
+- **tela nova**: entra no plano como tarefa nova e precisa de desenho (`/aifa:design`);
+- **mudança numa tela que existe**: atualiza a tarefa no plano e, se muda a cara da tela, o desenho;
+- **só código** (uma regra, um campo, um botão, uma conta): atualiza o plano e segue direto para o `/aifa:implementar`.
+O que é só ajuste de visual de algo pronto vai para o `/aifa:repaginar`; o que quebrou vai para o `/aifa:quebrou`. Nenhum dos dois é ideia nova.
+
 ## Como se constrói
 
 Toda tarefa de construção segue o loop do `/aifa:implementar` (`.claude/commands/aifa/implementar.md`), mesmo quando o pedido vem sem o comando ("implementa a tarefa 2"): leia esse arquivo e siga: entender, combinar o pronto, testar antes, construir, conferir, salvar, resumir. Os critérios do aluno ficam no `CRITERIOS.md`.

@@ -1,10 +1,25 @@
 ---
-description: Planejar - perguntas sobre o seu negócio antes de construir; grava o PLANO.md com as tarefas
+description: Planejar - perguntas sobre o seu negócio antes de construir; grava o PLANO.md. Com plano pronto, encaixa uma ideia nova (tela nova, mudança ou só código)
 argument-hint: "<o que você quer construir, do seu jeito>"
 ---
 Quero planejar o sistema do MEU negócio antes de construir. O que eu quero, do meu jeito:
 
 $ARGUMENTS
+
+**Se já existe `PLANO.md`, isto é uma ideia nova no meio do caminho: siga só o modo "ideia nova" abaixo.** Se não existe, siga o planejamento completo (a partir de "Me faça as perguntas assim").
+
+## Modo "ideia nova" (já existe `PLANO.md`)
+
+1. Leia o `PLANO.md`, o `DESIGN.md` (se existir) e veja o que já foi feito (as tarefas prontas e as telas que existem no app).
+2. Diga em uma frase como você entendeu a ideia e classifique: **tela nova**, **mudança numa tela que existe** ou **só código** (uma regra, um campo, um botão, uma conta). Se for só ajuste de visual de algo pronto, diga para usar `/aifa:repaginar` e pare; se for algo que quebrou, `/aifa:quebrou`.
+3. Pergunte só o que muda a construção, uma pergunta por vez pela AskUserQuestion, recomendada primeiro, **no máximo 4**: onde aparece, o que guarda, a conta de dinheiro, o que nunca pode acontecer. Inclua sempre: "Entra agora ou fica para depois? (o plano tem no máximo 7 tarefas nas 3 noites)".
+4. Quando eu fechar, atualize o `PLANO.md` no lugar: decisão nova, campos novos no modelo de dados, e a tarefa (nova, ou a existente com o critério "quando eu faço X, aparece Y" atualizado), ou a linha em "Fica para depois". Não reescreva o resto do plano. Salve um ponto de retorno só com o `PLANO.md` (regra 10: sem explicar).
+5. Termine com o próximo passo, em uma linha:
+   - tela nova ou mudança que muda a cara da tela: "`/aifa:design` para desenhar essa tela, depois `/aifa:implementar`";
+   - só código: "`/aifa:implementar <a ideia>`";
+   - ficou para depois: "Anotado no plano, em Fica para depois."
+
+## Planejamento completo (ainda não existe `PLANO.md`)
 
 Me faça as perguntas assim:
 
