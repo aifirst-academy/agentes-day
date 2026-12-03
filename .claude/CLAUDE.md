@@ -42,7 +42,7 @@ Decidido no planejamento e escrito no `PLANO.md`. Use exatamente os nomes de lá
 2. Não apagar dados. Nunca limpe o localStorage, nunca apague coleções, `CRITERIOS.md`, `PLANO.md` ou `src/firebaseConfig.js`. Apagar na tela pede confirmação. Nada de `firebase logout`, `rm -rf` ou `git reset --hard`.
 3. Depois de mudar uma regra ou uma conta (`src/regras.js`), rode `npm test` e mostre o que passou.
 4. Para criar ou mudar arquivo do app, use sempre as ferramentas de criar e editar arquivo (um arquivo por vez). Nunca grave arquivo pelo terminal (cat, echo, heredoc, sed, python ou script). A exceção é o `npm install`. Nunca `npm create`, `npm init` ou `--overwrite`: apagam a pasta.
-5. Não rode `npm run dev`: o aluno deixa ele aberto em outro terminal. Para conferir a tela, rode o teste de tela. Se a tela do aluno não mudar, diga: "aperte F5; se continuar igual, clique no terminal do npm run dev, aperte Ctrl+C e rode npm run dev de novo".
+5. Quem liga o app para o aluno ver é o `/aifa:local` (servidor em segundo plano, abre o navegador). Fora dele, não rode `npm run dev`. Para conferir a tela, rode o teste de tela. Se a tela do aluno não mudar, diga: "aperte F5; se continuar igual, rode `/aifa:local`".
 6. Pedido pequeno, mudança pequena. Não reescreva o que funciona e não acrescente o que não foi pedido.
 7. **Git só desta pasta.** Antes de qualquer `git commit`, confira com `git rev-parse --show-toplevel`: se a resposta não for esta pasta, NÃO faça commit lá; rode `git init` aqui dentro primeiro. Nunca `git push`.
 8. Nada que custe dinheiro ou peça cartão (Cloud Functions, plano Blaze, API paga de WhatsApp). WhatsApp é sempre um link `wa.me` com a mensagem pronta.

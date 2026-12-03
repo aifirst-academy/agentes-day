@@ -36,7 +36,11 @@
       "Bash(ls:*)",
       "Bash(dir:*)",
       "Bash(pwd)",
-      "Bash(node .claude/hooks/travas.mjs:*)"
+      "Bash(node .claude/hooks/travas.mjs:*)",
+      "Bash(npm run dev:*)",
+      "Bash(open http://localhost:*)",
+      "Bash(xdg-open http://localhost:*)",
+      "Bash(start http://localhost:*)"
     ],
     "deny": [
       "Read(./node_modules/**)",

@@ -31,6 +31,7 @@ cp -R /tmp/agentes-day/.claude .
 | Planejar com o seu negócio | `/aifa:planejar <o que você quer>` |
 | Gravar o desenho do Claude Design | `/aifa:design <o que exportou>` |
 | Construir, uma tarefa por vez | `/aifa:implementar <o que você quer>` |
+| Abrir o app no computador e no celular | `/aifa:local` |
 | Voltar a um ponto que funcionava | `/aifa:reiniciar` |
 | Algo quebrou | `/aifa:quebrou <o que aconteceu>` |
 | A tela não mudou | `/aifa:nao-mudou` |
