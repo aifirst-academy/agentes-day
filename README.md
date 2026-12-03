@@ -2,28 +2,29 @@
 
 Os comandos que fazem o Claude Code (ou o Codex) construir um sistema do zero com você, mesmo sem nunca ter programado. O app nasce na sua pasta, pedido por pedido.
 
-## Instalar (2 passos)
+## Instalar: peça para a IA
 
-**1.** Crie uma pasta para o seu projeto (ex.: `meu-crm`), abra o terminal dentro dela e cole a linha do seu computador:
+**1.** Crie uma pasta para o seu projeto (ex.: `meu-crm`), abra o terminal dentro dela e abra o seu agente:
 
-Mac ou Linux:
-```
-curl -fsSL https://raw.githubusercontent.com/aifirst-academy/agentes-day/main/instalar.sh | sh
-```
-
-Windows (PowerShell):
-```
-irm https://raw.githubusercontent.com/aifirst-academy/agentes-day/main/instalar.ps1 | iex
-```
-
-**2.** Abra o seu agente nessa pasta e digite o primeiro comando:
-
-| Você usa | Digite | Depois |
+| Você usa | Digite | Responda |
 |---|---|---|
-| Claude Code | `claude` (responda **Yes, proceed**) | `/aifa:setup` |
-| Codex | `codex` (responda **Trust and continue**) | `$aifa-setup` |
+| Claude Code | `claude` | **Yes, I trust this folder** |
+| Codex | `codex` | **Trust and continue**. Depois digite `/permissions` e escolha **Approve for me** (sem isso o Codex não consegue baixar nada) |
 
-Pronto. O setup confere o computador e instala o que faltar. No Codex os comandos começam com **`$`**; no Claude Code, com **`/`**.
+**2.** Cole este pedido:
+
+```
+Instale os agentes do AI First Day nesta pasta: rode a linha de instalação de https://github.com/aifirst-academy/agentes-day (no Mac ou Linux: curl -fsSL https://raw.githubusercontent.com/aifirst-academy/agentes-day/main/instalar.sh | sh; no Windows: irm https://raw.githubusercontent.com/aifirst-academy/agentes-day/main/instalar.ps1 | iex) e me diga o que fazer depois.
+```
+
+Se ele pedir licença para rodar, aprove.
+
+**3.** Feche e abra o agente de novo nesta pasta (`/exit` no Claude Code, `/quit` no Codex) e digite o primeiro comando:
+
+- Claude Code: **`/aifa:setup`**
+- Codex: **`$aifa-setup`** (no Codex os comandos começam com `$`)
+
+O setup confere o computador e instala o que faltar.
 
 ## A ordem
 
@@ -54,6 +55,7 @@ O agente não apaga dados, não manda o código para fora (`git push`), não cri
 
 ## Para quem quer saber como funciona
 
+- **Instalar sem a IA:** dentro da pasta do projeto, rode no terminal a linha do pedido acima (`curl ... | sh` no Mac/Linux, `irm ... | iex` no Windows). É o que a IA roda por você.
 - **O que a instalação põe na pasta:** `.claude/` (os comandos originais, as regras em `.claude/CLAUDE.md` e as travas do Claude Code), `.agents/skills/aifa-*/` (uma skill do Codex para cada comando, que lê o comando original), `AGENTS.md` (as regras para o Codex, que lê este arquivo e não o `CLAUDE.md`) e `.codex/config.toml`. Rodar a linha de novo atualiza os comandos e nunca sobrescreve o que é seu (`CLAUDE.md`, `settings.json`, `AGENTS.md`, `.codex/config.toml`). Não precisa de Git nem de Node para instalar.
 - **Conferência:** com Node instalado, a linha roda `node .claude/aifa-comum/instalar.mjs`, que refaz as skills do Codex e confere tudo: os arquivos (comandos, skills, caminhos, links) e, à parte, se o Codex desta máquina enxerga as skills. Dá para rodar de novo a qualquer hora; `--conferir` só confere. O `/aifa:setup` também roda.
 - **Pontos de retorno no Codex:** o sandbox do Codex deixa `.git` e `.agents/` só para leitura. O `.codex/config.toml` liga o revisor automático do Codex ("Approve for me"), que deixa salvar os pontos de retorno e ainda barra o que for arriscado. Só vale com a pasta marcada como confiável (Trust and continue). Se aparecer "Operation not permitted", digite `/permissions` e escolha **Approve for me**.

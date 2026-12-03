@@ -27,14 +27,14 @@ try {
   }
 
   # dos agentes: sempre a versão nova
-  foreach ($pasta in '.claude\commands\aifa', '.claude\hooks', '.claude\aifa-comum', '.agents\skills') {
+  foreach ($pasta in '.claude/commands/aifa', '.claude/hooks', '.claude/aifa-comum', '.agents/skills') {
     $base = Join-Path $src $pasta
     Get-ChildItem -LiteralPath $base -Recurse -File -Force | ForEach-Object {
       Copiar ($_.FullName.Substring($src.Length + 1))
     }
   }
   # seus: só se ainda não existem
-  foreach ($f in '.claude\CLAUDE.md', '.claude\settings.json', '.codex\config.toml') {
+  foreach ($f in '.claude/CLAUDE.md', '.claude/settings.json', '.codex/config.toml') {
     if (-not (Test-Path (Join-Path $aqui $f))) { Copiar $f }
   }
   $agents = Join-Path $aqui 'AGENTS.md'
