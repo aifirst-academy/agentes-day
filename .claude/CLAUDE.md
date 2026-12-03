@@ -21,7 +21,7 @@ Se ainda não existe `package.json`, o primeiro `/aifa:implementar` monta a base
 - `src/firebaseConfig.js` com os valores vazios (preenchidos no `/aifa:ligar-nuvem`);
 - **sem login ainda**: o app abre direto na primeira tela. O login entra quando o aluno pedir (na aula, é o último pedido da noite 1): simulado no navegador, e-mail e senha, cada conta vendo só os seus dados;
 - `src/regras.js`: as contas e decisões, só funções puras, cada uma com teste;
-- `.gitignore` com `node_modules`, `dist`, `test-results` e `.firebase`.
+- `.gitignore` com `node_modules`, `dist`, `test-results`, `.firebase` e `.aifa-update`.
 
 ## O desenho e o plano
 
