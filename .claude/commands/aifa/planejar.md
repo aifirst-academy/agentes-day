@@ -11,7 +11,7 @@ $ARGUMENTS
 ## Modo "ideia nova" (já existe `PLANO.md`)
 
 1. Leia o `PLANO.md`, o `DESIGN.md` (se existir) e veja o que já foi feito (as tarefas prontas e as telas que existem no app).
-2. Diga em uma frase como você entendeu a ideia e classifique: **tela nova**, **mudança numa tela que existe** ou **só código** (uma regra, um campo, um botão, uma conta). Se for só ajuste de visual de algo pronto, diga para usar `/aifa:repaginar` e pare; se for algo que quebrou, `/aifa:quebrou`.
+2. Diga em uma frase como você entendeu a ideia e classifique: **tela nova**, **mudança numa tela que existe** ou **só código** (uma regra, um campo, um botão, uma conta). Se for só ajuste de visual de algo pronto, diga para usar `/aifa:repaginar` e pare; se for algo que quebrou, `/aifa:quebrou`. Se a ideia é outras pessoas testarem antes dos clientes (sócio, cliente piloto, "mostrar antes de liberar"), não é tela nem código: é **ambiente**; diga em uma linha que o `/aifa:ambiente dev` cria uma cópia no ar só para teste (depois que o app já está no ar) e pare.
 3. Pergunte só o que muda a construção, uma pergunta por vez pela AskUserQuestion, recomendada primeiro, **no máximo 4**: onde aparece, o que guarda, a conta de dinheiro, o que nunca pode acontecer. Inclua sempre: "Entra agora ou fica para depois? (o plano tem no máximo 7 tarefas nas 3 noites)".
 4. Quando eu fechar, atualize o `PLANO.md` no lugar: decisão nova, campos novos no modelo de dados, e a tarefa (nova, ou a existente com o critério "quando eu faço X, aparece Y" atualizado), ou a linha em "Fica para depois". Não reescreva o resto do plano. Salve um ponto de retorno só com o `PLANO.md` (regra 10: sem explicar).
 5. Termine com o próximo passo, em uma linha:

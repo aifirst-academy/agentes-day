@@ -43,7 +43,8 @@
       "Bash(start http://localhost:*)",
       "Bash(git diff --no-index:*)",
       "Bash(git clone --depth 1 https://github.com/aifirst-academy/agentes-day .aifa-update)",
-      "Bash(git -C .aifa-update:*)"
+      "Bash(git -C .aifa-update:*)",
+      "Bash(node .claude/aifa-comum/instalar.mjs:*)"
     ],
     "deny": [
       "Read(./node_modules/**)",

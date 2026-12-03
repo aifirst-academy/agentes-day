@@ -8,7 +8,19 @@ Esta pasta começa **vazia**: só tem o `.claude/` (os comandos `/aifa:` e as tr
 
 Vite + React (JavaScript, sem TypeScript), ícones `lucide-react`, fonte Inter. Login e dados no Firebase (Authentication com e-mail e senha, e Google; Cloud Firestore), publicado no Firebase Hosting, plano gratuito Spark: **sem Cloud Functions**, que pedem cartão.
 
-**O Firebase só é ligado na sexta, pelo `/aifa:last-day`**, com dois projetos: **dev** (teste) e **prod** (clientes de verdade). Até lá, o app roda em **modo local**: login e dados no navegador (localStorage), atrás da mesma camada de dados que depois fala com o Firebase. Testes: Vitest para as contas (`tests/unit`) e Playwright para a tela (`tests/e2e`), sempre no modo local.
+**O Firebase só é ligado na sexta, pelo `/aifa:last-day`**, que põe o app no ar em **prod** (veja "Ambientes"). Até lá, o app roda em **modo local**: login e dados no navegador (localStorage), atrás da mesma camada de dados que depois fala com o Firebase. Testes: Vitest para as contas (`tests/unit`) e Playwright para a tela (`tests/e2e`), sempre no modo local.
+
+## Ambientes
+
+Quais ambientes este projeto tem. **Leia antes de publicar ou mexer na nuvem.** Quem acrescenta linhas é o `/aifa:last-day` (prod) e o `/aifa:ambiente dev` (dev).
+
+| Ambiente | Onde roda | Dados | Link |
+|---|---|---|---|
+| local | o computador do aluno | o navegador, de teste | `/aifa:local` |
+
+- Começa só com o **local**. O `/aifa:last-day` põe o app no ar em **prod** (clientes de verdade). O **dev** (uma cópia no ar, separada, para outras pessoas testarem antes dos clientes) só existe quando o aluno pedir, pelo `/aifa:ambiente dev`.
+- Toda mudança nasce no local e segue: local → dev (se existir) → prod, pelo `/aifa:publicar`. Nunca pular um ambiente que existe.
+- Quando o aluno falar em outras pessoas testarem antes dos clientes (sócio, cliente piloto, "mostrar antes de liberar"), ou quando o prod já tem clientes e a mudança mexe nos dados guardados ou em quem vê o quê, sugira em uma linha: "isso pede um dev: `/aifa:ambiente dev`". Não crie o dev sem ele pedir.
 
 ## A primeira tarefa cria o app
 
@@ -34,7 +46,7 @@ Quando eu trouxer uma ideia que não está no `PLANO.md` (no meio da conversa, s
 - **tela nova**: entra no plano como tarefa nova e precisa de desenho (`/aifa:design`);
 - **mudança numa tela que existe**: atualiza a tarefa no plano e, se muda a cara da tela, o desenho;
 - **só código** (uma regra, um campo, um botão, uma conta): atualiza o plano e segue direto para o `/aifa:implementar`.
-O que é só ajuste de visual de algo pronto vai para o `/aifa:repaginar`; o que quebrou vai para o `/aifa:quebrou`. Nenhum dos dois é ideia nova.
+O que é só ajuste de visual de algo pronto vai para o `/aifa:repaginar`; o que quebrou vai para o `/aifa:quebrou`. Nenhum dos dois é ideia nova. Outras pessoas testarem antes dos clientes é **ambiente**, não ideia nova: `/aifa:ambiente dev`.
 
 ## Componentes (React)
 
