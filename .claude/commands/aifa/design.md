@@ -31,7 +31,7 @@ Se já existe `DESIGN.md` e o plano ganhou uma tela nova ou mudou uma tela (idei
    - um app ou site que eu acho bonito, para servir de referência (opcional).
    **Nada técnico**: não pergunte de pixel, fonte, grade, componente ou tecnologia. Isso você decide e põe no pedido.
 3. Escreva o pedido para o `/design`, num parágrafo corrido só (para colar de uma vez):
-   - o nome e o negócio em uma frase;
+   - o nome e o negócio em uma frase; **o nome escolhido aparece escrito nas telas (marca na barra lateral, tela de entrar), nunca um texto de exemplo como "[Sua Agência]"**;
    - **as telas do `PLANO.md`, na ordem, mais a tela de entrar**, cada uma com o que o plano decidiu (campos, contas, estados);
    - cada tela em **duas versões de verdade**: computador (1440 px), barra lateral fixa à esquerda e conteúdo em várias colunas; celular (430 px), menu embaixo e cartões empilhados; "nunca a tela do celular esticada no computador";
    - cara de software caro (Linear, Stripe, Notion Calendar) no jeito escolhido, fonte forte, números grandes, estado vazio bonito, a cor e o tema escolhidos, dados de exemplo do meu negócio.
