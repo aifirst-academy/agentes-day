@@ -56,11 +56,20 @@ O mínimo para os testes passarem, um pedaço por vez, seguindo o desenho e as
 regras do `CLAUDE.md`. Não mexa no que já funciona e não acrescente o que ninguém
 pediu.
 
+Tela com desenho: abra a tela no link do `DESIGN.md` e implemente direto dele.
+Monte a tela com os componentes de `src/componentes/` (reutilize o que existe;
+o que o desenho repete e ainda não existe vira componente novo), como manda a
+seção "Componentes (React)" do `CLAUDE.md`.
+
 ## 5. Conferir
 
 Rode os testes até ficarem verdes: os da tarefa a cada pedaço e todos no fim.
 Vermelho solto que passa ao rodar de novo: rode mais uma vez; se repetir, é
 problema de verdade e se conserta agora.
+
+Antes de dar por pronto, releia o que escreveu: conta dentro do JSX, cor escrita
+na mão, peça copiada em vez de reutilizada, `key` com índice ou arquivo grande
+demais se conserta agora, sem mudar o que a tela faz.
 
 O teste não substitui o olho de quem pediu: diga onde clicar e o que tem que
 aparecer, no computador e no celular.

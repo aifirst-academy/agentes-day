@@ -25,7 +25,7 @@ Se ainda não existe `package.json`, o primeiro `/aifa:implementar` monta a base
 
 ## O desenho e o plano
 
-- `DESIGN.md` e a pasta `design/`: o design que o aluno aprovou no Claude Design (o `/aifa:design` traz os dois). Antes de construir uma tela, abra a tela correspondente em `design/` e copie o visual; siga à risca: cores, espaçamento, hierarquia, estados vazios. **Duas visões de verdade**: computador com barra lateral fixa e conteúdo em várias colunas; celular com navegação embaixo e cartões empilhados. Nunca a coluna do celular centralizada no computador. Sem `DESIGN.md`, faça um visual limpo e avise o aluno.
+- `DESIGN.md`: as cores, a fonte, os componentes e **o link do desenho** que o aluno aprovou (o `/aifa:design` escreve). Antes de construir uma tela, abra a tela no desenho (link do claude.ai: pelas ferramentas de artifact) e implemente direto, em componentes; siga à risca: cores, espaçamento, hierarquia, estados vazios. **Duas visões de verdade**: computador com barra lateral fixa e conteúdo em várias colunas; celular com navegação embaixo e cartões empilhados. Nunca a coluna do celular centralizada no computador. Sem `DESIGN.md`, faça um visual limpo e avise o aluno.
 - `PLANO.md`: as decisões do planejamento, o modelo de dados e as tarefas em ordem. O `/aifa:planejar` escreve. Pedido "implementa a tarefa N" = a tarefa N do PLANO, nada além.
 
 ## Ideia nova no meio do caminho
@@ -35,6 +35,16 @@ Quando eu trouxer uma ideia que não está no `PLANO.md` (no meio da conversa, s
 - **mudança numa tela que existe**: atualiza a tarefa no plano e, se muda a cara da tela, o desenho;
 - **só código** (uma regra, um campo, um botão, uma conta): atualiza o plano e segue direto para o `/aifa:implementar`.
 O que é só ajuste de visual de algo pronto vai para o `/aifa:repaginar`; o que quebrou vai para o `/aifa:quebrou`. Nenhum dos dois é ideia nova.
+
+## Componentes (React)
+
+O app é feito de peças pequenas que se repetem, como no desenho:
+- `src/componentes/`: as peças de interface reutilizáveis que o desenho repete (Botao, Cartao, Campo, Etiqueta, Menu, EstadoVazio, Confirmar...). Cada uma num arquivo, nome em PascalCase, recebe tudo por props e não busca dados.
+- `src/telas/`: uma tela por arquivo, que só **monta** componentes e liga os dados (`useColecao`). Pedaço de tela que cresce ou se repete vira componente.
+- `src/regras.js`: contas e decisões (funções puras, com teste). Nada de conta ou regra de negócio dentro do JSX.
+- Cores, fonte e espaçamentos do `DESIGN.md` viram variáveis CSS num lugar só (`src/estilo.css`, `:root`); componentes usam as variáveis, nunca a cor escrita na mão. Sem `style={{...}}`, salvo valor que muda em tempo de execução.
+- Boas práticas: componente de função com hooks; estado no menor lugar que precisa dele (sem copiar em dois lugares o que dá para calcular); `key` estável nas listas (o id, nunca o índice); efeito só para falar com fora (dados, navegador); formulário controlado; acessível (botão é `<button>`, campo tem `<label>`, ícone sozinho tem `aria-label`). Arquivo passando de ~150 linhas é sinal para dividir.
+- Antes de criar uma peça, veja se ela já existe em `src/componentes/`: reutilize, não duplique.
 
 ## Como se constrói
 
