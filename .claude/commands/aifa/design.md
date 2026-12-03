@@ -1,6 +1,6 @@
 ---
 description: Desenho das telas - monta o pedido para o Design do Claude (claude.ai) e depois traz o desenho aprovado para o projeto
-argument-hint: "<como você quer o visual>  ou, depois de desenhar: <o link do desenho ou o handoff>"
+argument-hint: "(nada: ele pergunta)  ou, depois de desenhar: <o link do desenho>"
 ---
 O que eu mandei:
 
@@ -16,19 +16,26 @@ Primeiro veja o que é isso.
 4. Salve um ponto de retorno com `DESIGN.md` e `design/` (regra 10 do `CLAUDE.md`: sem explicar). Não escreva código do app.
 5. Termine com: "Desenho no projeto. Próximo passo: `/aifa:implementar` da primeira tarefa."
 
-## B. Se é como eu quero o visual (ou se não mandei nada)
+## B. Se não mandei nada, ou mandei como quero o visual
 
-Monte o pedido que eu vou colar no Design do Claude. Não desenhe nada aqui.
+Monte o pedido que eu vou colar no Design do Claude. Não desenhe nada aqui. Eu posso rodar isto logo depois do `/aifa:planejar`, sem escrever nada: o plano já diz quais telas existem.
 
-1. Leia o `PLANO.md` (as telas, na ordem das tarefas) e o `CONTEXT.md` (o meu negócio). Sem `PLANO.md`, diga: "rode `/aifa:planejar` antes" e pare.
-2. Escreva o pedido, em português simples, na voz de quem pede:
-   - o meu negócio em uma frase e o que o sistema organiza;
-   - **as telas do `PLANO.md`, na ordem, mais a tela de entrar**, cada uma com o que aparece nela, em uma linha;
+1. Leia o `PLANO.md` (as telas, na ordem das tarefas, e o que cada uma mostra) e o `CONTEXT.md` (o meu negócio). Sem `PLANO.md`, diga: "rode `/aifa:planejar` antes" e pare.
+2. **Pergunte só o que falta sobre a cara do app**, uma pergunta por vez, pela ferramenta AskUserQuestion, com a opção recomendada primeiro ("(Recomendado)" e o porquê). No máximo 5 perguntas, e pule as que eu já respondi acima ou que o plano já responde. Os assuntos:
+   - o nome do app (sugira um a partir do negócio);
+   - a cor de destaque (ofereça 3 que combinem com o negócio, com o nome da cor, nunca código);
+   - o jeito: sóbrio e profissional, leve e amigável, ou ousado;
+   - claro, escuro ou seguir o computador;
+   - um app ou site que eu acho bonito, para servir de referência (opcional).
+   **Nada técnico**: não pergunte de pixel, fonte, grade, componente ou tecnologia. Isso você decide e põe no pedido.
+3. Escreva o pedido, em português simples, na voz de quem pede:
+   - o nome e o negócio em uma frase, e o que o sistema organiza;
+   - **as telas do `PLANO.md`, na ordem, mais a tela de entrar**, cada uma com o que aparece nela, em uma linha (use o que o plano decidiu: campos, contas, estados);
    - **duas versões de verdade**: no computador (1440 px), barra lateral fixa à esquerda com o menu e conteúdo em várias colunas; no celular (430 px), menu embaixo e cartões empilhados; "não quero a tela do celular esticada no computador";
-   - cara de software caro (Linear, Stripe, Notion Calendar), fonte forte, números grandes, estado vazio bonito, e o que eu disse sobre cores e estilo;
+   - cara de software caro (Linear, Stripe, Notion Calendar) ajustada ao jeito que eu escolhi, fonte forte, números grandes, estado vazio bonito, a cor e o tema escolhidos;
    - "mostra no computador e no celular, com dados de exemplo do meu negócio".
-3. Grave o pedido em `design/pedido.txt` e mostre-o num bloco para eu copiar.
-4. Diga, em até 4 linhas:
+4. Grave o pedido em `design/pedido.txt` e mostre-o num bloco para eu copiar.
+5. Diga, em até 4 linhas:
    - "Abra **claude.ai**, vá em **Artifacts**, clique em **Design** e cole o pedido."
    - "Peça no máximo um ajuste lá. O resto se acerta depois, com `/aifa:repaginar`."
    - "Gostou? Copie o link do desenho (ou o que o botão de levar para o Claude Code der) e cole aqui: `/aifa:design <o que copiou>`."

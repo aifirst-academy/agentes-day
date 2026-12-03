@@ -29,7 +29,7 @@ cp -R /tmp/agentes-day/.claude .
 | Preparar o computador: confere e instala o que faltar (Node, Git) | `/aifa:setup` |
 | Preparar o projeto: o que é e a regra de ouro | `/aifa:comecar` |
 | Planejar com o seu negócio | `/aifa:planejar <o que você quer>` |
-| Desenho: monta o pedido para o Design do Claude e depois traz o desenho aprovado | `/aifa:design <como você quer o visual>`, depois `/aifa:design <link do desenho>` |
+| Desenho: monta o pedido para o Design do Claude e depois traz o desenho aprovado | `/aifa:design` (logo depois do planejar), depois `/aifa:design <link do desenho>` |
 | Construir, uma tarefa por vez | `/aifa:implementar <o que você quer>` |
 | Abrir o app no computador e no celular | `/aifa:local` |
 | Atualizar os agentes para a versão mais nova (sem perder o que é seu) | `/aifa:update` |
