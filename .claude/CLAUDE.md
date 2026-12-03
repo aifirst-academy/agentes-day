@@ -45,6 +45,7 @@ O app é feito de peças pequenas que se repetem, como no desenho:
 - Cores, fonte e espaçamentos do `DESIGN.md` viram variáveis CSS num lugar só (`src/estilo.css`, `:root`); componentes usam as variáveis, nunca a cor escrita na mão. Sem `style={{...}}`, salvo valor que muda em tempo de execução.
 - Boas práticas: componente de função com hooks; estado no menor lugar que precisa dele (sem copiar em dois lugares o que dá para calcular); `key` estável nas listas (o id, nunca o índice); efeito só para falar com fora (dados, navegador); formulário controlado; acessível (botão é `<button>`, campo tem `<label>`, ícone sozinho tem `aria-label`). Arquivo passando de ~150 linhas é sinal para dividir.
 - Antes de criar uma peça, veja se ela já existe em `src/componentes/`: reutilize, não duplique.
+- Nunca deixe texto de exemplo na tela ("[Sua Agência]", "Lorem"): o nome do app e do negócio vêm do `DESIGN.md` e do `CONTEXT.md`.
 
 ## Como se constrói
 

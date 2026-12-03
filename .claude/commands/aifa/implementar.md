@@ -71,6 +71,10 @@ Antes de dar por pronto, releia o que escreveu: conta dentro do JSX, cor escrita
 na mão, peça copiada em vez de reutilizada, `key` com índice ou arquivo grande
 demais se conserta agora, sem mudar o que a tela faz.
 
+Nada de texto de exemplo na tela ("[Sua Agência]", "Lorem", "Nome do app"): o
+nome do app e do negócio vêm do `DESIGN.md` e do `CONTEXT.md`. Se nenhum dos dois
+diz, pergunte uma vez e anote no `CONTEXT.md`.
+
 O teste não substitui o olho de quem pediu: diga onde clicar e o que tem que
 aparecer, no computador e no celular.
 
