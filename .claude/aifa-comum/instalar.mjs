@@ -208,24 +208,26 @@ if (codex.error || codex.status !== 0) {
   reconhecimento = { feito: true, vistas, faltam, duplicadas }
 }
 
-// ---------- resposta ----------
-const ok = (b) => (b ? '[ok]' : '[falta]')
-console.log(`\nAgentes do AI First Day para o Codex, em ${raiz}\n`)
-if (!soConferir) console.log(gravados.length ? `Gravei: ${gravados.length} arquivo(s) (${gravados.slice(0, 3).join(', ')}${gravados.length > 3 ? '...' : ''})` : 'Nada a gravar: já estava em dia.')
-console.log(`\n1. Arquivos instalados ${ok(!problemas.length)}: ${comandos.length} comandos do Claude (.claude/commands/aifa, intactos), ${comandos.length} skills do Codex (.agents/skills/aifa-*), AGENTS.md com as regras, .codex/config.toml.`)
-for (const p of problemas) console.log(`   - ${p}`)
-if (!reconhecimento.feito) {
-  console.log(`\n2. Skill reconhecida pelo Codex [não conferido]: ${reconhecimento.motivo}. Saia (/quit), abra o codex de novo nesta pasta e digite $aifa- para ver a lista.`)
+// ---------- resposta (para quem não programa: curta; detalhe só quando algo falta) ----------
+const r = reconhecimento
+const codexOk = r.feito && !r.faltam.length
+console.log('')
+if (problemas.length) {
+  console.log('⚠ A instalação ficou incompleta. O que faltou:')
+  for (const p of problemas) console.log(`  - ${p}`)
+  console.log('Rode de novo a linha de instalação. Se continuar, mande esta mensagem para o suporte.')
 } else {
-  const r = reconhecimento
-  console.log(`\n2. Skill reconhecida pelo Codex ${ok(!r.faltam.length)}: ${r.vistas.length} de ${comandos.length} aparecem para o Codex aberto nesta pasta.`)
-  if (r.faltam.length) console.log(`   - não aparecem: ${r.faltam.map((c) => c.skill).join(', ')}`)
-  if (r.duplicadas.length) console.log(`   - aparecem duas vezes (tem outra cópia fora deste projeto): ${r.duplicadas.map((c) => c.skill).join(', ')}`)
+  console.log(`✓ Agentes do AI First Day instalados nesta pasta (${comandos.length} comandos).`)
 }
-for (const a of avisos) console.log(`   aviso: ${a}`)
-console.log(`\n3. Travas: no Claude Code elas bloqueiam sozinhas (.claude/settings.json). No Codex esse arquivo não é carregado, então nada é bloqueado automaticamente: as travas viram regras no AGENTS.md, que o Codex lê.`)
-console.log(`\nComo começar:
-  - Codex: abra \`codex\` nesta pasta, escolha "Trust and continue" e digite $aifa-setup (depois $aifa-comecar). Digitar $ mostra a lista; /skills também.
-    Não apareceu? Saia (/quit) e abra \`codex\` de novo nesta pasta.
-  - Claude Code: abra \`claude\` nesta pasta e digite /aifa:setup (depois /aifa:comecar).`)
+if (r.feito && r.faltam.length) console.log(`⚠ O Codex ainda não enxerga: ${r.faltam.map((c) => '$' + c.skill).join(', ')}. Feche e abra o codex de novo nesta pasta.`)
+if (r.feito && r.duplicadas.length) console.log('⚠ O Codex enxerga estes comandos duas vezes (sobrou uma instalação antiga fora desta pasta).')
+for (const a of avisos) console.log(`⚠ ${a}`)
+if (!problemas.length) console.log(`
+Agora é só abrir e digitar o primeiro comando:
+  Claude Code:  claude   e depois   /aifa:setup
+  Codex:        codex    responda "Trust and continue" e depois   $aifa-setup${codexOk ? '' : `
+                (se o $aifa-setup não aparecer, feche o codex e abra de novo)`}
+
+No Codex as travas (não apagar dados, não mandar o código para fora) valem como regra que ele segue,
+sem o bloqueio automático que o Claude Code tem.`)
 process.exit(problemas.length ? 1 : 0)
