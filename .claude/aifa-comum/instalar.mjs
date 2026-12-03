@@ -199,7 +199,7 @@ for (const base of [join(homedir(), '.codex', 'skills'), join(homedir(), '.agent
 let reconhecimento
 const codex = spawnSync('codex', ['debug', 'prompt-input', 'ok'], { cwd: raiz, encoding: 'utf8', timeout: 60000, shell: process.platform === 'win32', maxBuffer: 64 * 1024 * 1024 })
 if (codex.error || codex.status !== 0) {
-  reconhecimento = { feito: false, motivo: codex.error?.code === 'ENOENT' ? 'o Codex não está instalado neste computador' : 'o Codex não respondeu à conferência' }
+  reconhecimento = { feito: false, motivo: process.env.CODEX_SANDBOX ? 'rodando dentro do sandbox do próprio Codex, essa conferência não roda (é normal)' : codex.error?.code === 'ENOENT' ? 'o Codex não está instalado neste computador' : 'o Codex não respondeu à conferência' }
 } else {
   const saida = codex.stdout
   const vistas = comandos.filter((c) => saida.includes(`- ${c.skill}:`))
@@ -215,7 +215,7 @@ if (!soConferir) console.log(gravados.length ? `Gravei: ${gravados.length} arqui
 console.log(`\n1. Arquivos instalados ${ok(!problemas.length)}: ${comandos.length} comandos do Claude (.claude/commands/aifa, intactos), ${comandos.length} skills do Codex (.agents/skills/aifa-*), AGENTS.md com as regras, .codex/config.toml.`)
 for (const p of problemas) console.log(`   - ${p}`)
 if (!reconhecimento.feito) {
-  console.log(`\n2. Skill reconhecida pelo Codex [não conferido]: ${reconhecimento.motivo}. Abra o codex nesta pasta e digite $aifa- para ver a lista.`)
+  console.log(`\n2. Skill reconhecida pelo Codex [não conferido]: ${reconhecimento.motivo}. Saia (/quit), abra o codex de novo nesta pasta e digite $aifa- para ver a lista.`)
 } else {
   const r = reconhecimento
   console.log(`\n2. Skill reconhecida pelo Codex ${ok(!r.faltam.length)}: ${r.vistas.length} de ${comandos.length} aparecem para o Codex aberto nesta pasta.`)
