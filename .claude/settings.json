@@ -40,7 +40,10 @@
       "Bash(npm run dev:*)",
       "Bash(open http://localhost:*)",
       "Bash(xdg-open http://localhost:*)",
-      "Bash(start http://localhost:*)"
+      "Bash(start http://localhost:*)",
+      "Bash(git clone --depth 1 https://github.com/aifirst-academy/agentes-day:*)",
+      "Bash(git -C:*)",
+      "Bash(git diff --no-index:*)"
     ],
     "deny": [
       "Read(./node_modules/**)",

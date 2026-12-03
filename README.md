@@ -32,6 +32,7 @@ cp -R /tmp/agentes-day/.claude .
 | Gravar o desenho do Claude Design | `/aifa:design <o que exportou>` |
 | Construir, uma tarefa por vez | `/aifa:implementar <o que você quer>` |
 | Abrir o app no computador e no celular | `/aifa:local` |
+| Atualizar os agentes para a versão mais nova (sem perder o que é seu) | `/aifa:update` |
 | Voltar a um ponto que funcionava | `/aifa:reiniciar` |
 | Algo quebrou | `/aifa:quebrou <o que aconteceu>` |
 | A tela não mudou | `/aifa:nao-mudou` |
