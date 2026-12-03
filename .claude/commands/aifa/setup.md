@@ -15,6 +15,9 @@ Quero deixar este computador pronto para construir o app nesta pasta. Confira ca
 5. **Claude Code**: `claude --version`.
 6. **A pasta**: `pwd` e `git rev-parse --show-toplevel`. Se esta pasta ainda não é um repositório, ou se o git aponta para OUTRA pasta, rode `git init` aqui e, se ainda não há nenhum commit, salve o primeiro só com o `.claude/` (`git add .claude`, commit "Agentes do AI First Day"). Faça sem explicar git (regra 10 do `CLAUDE.md`): no relatório, este item é só "A pasta [ok]".
 7. **As travas**: `node .claude/hooks/travas.mjs --lista`. Mostre só as que falam de apagar dados e de nada sair do computador; as de ponto de retorno e publicar ficam para a sexta.
-8. **O app**: se já existe `package.json`, confira se as dependências estão instaladas (`npm ls --depth=0`; se faltar, `npm install`). Se não existe, diga que é normal: o app nasce no primeiro `/aifa:implementar`.
+8. **Desenho**: veja se você tem as ferramentas de artifact (`guide` e `create_from_type`). Não procure em pastas: é se elas estão na sua lista de ferramentas.
+   - Tem: "Desenho [ok]: o `/aifa:design` desenha as telas e manda o link."
+   - Não tem: "Desenho [ok, pelo site]: o `/aifa:design` monta o pedido, você desenha em claude.ai › Artifacts › Design e traz o arquivo baixado." Se o Claude Code não está entrando com uma conta do claude.ai (`/status`), diga para rodar `/login` com a conta do plano Pro.
+9. **O app**: se já existe `package.json`, confira se as dependências estão instaladas (`npm ls --depth=0`; se faltar, `npm install`). Se não existe, diga que é normal: o app nasce no primeiro `/aifa:implementar`.
 
 Nunca instale nada sem a minha resposta. Termine com: "Tudo pronto. Próximo passo: `/aifa:comecar`" (ou o que ainda falta).
