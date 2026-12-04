@@ -76,7 +76,8 @@ desenho baixado (no claude.ai, abra o desenho e baixe). Nunca construa a tela de
 cabeça, e nunca diga "não consegui" sem ter tentado o que a mensagem sugeriu.
 
 Monte a tela com os componentes de `src/componentes/` (reutilize o que existe;
-o que o desenho repete e ainda não existe vira componente novo), como manda a
+o que o desenho repete e ainda não existe vira componente novo) e a lógica de
+estado com os hooks de `src/hooks/`, como manda a
 seção "Componentes (React)" do `CLAUDE.md`.
 
 ## 5. Conferir
@@ -86,8 +87,9 @@ Vermelho solto que passa ao rodar de novo: rode mais uma vez; se repetir, é
 problema de verdade e se conserta agora.
 
 Antes de dar por pronto, releia o que escreveu: conta dentro do JSX, cor escrita
-na mão, peça copiada em vez de reutilizada, `key` com índice ou arquivo grande
-demais se conserta agora, sem mudar o que a tela faz.
+na mão, peça copiada em vez de reutilizada, estado e efeitos acumulados na tela
+em vez de um hook em `src/hooks/`, `key` com índice ou arquivo grande demais se
+conserta agora, sem mudar o que a tela faz.
 
 Nada de texto de exemplo na tela ("[Sua Agência]", "Lorem", "Nome do app"): o
 nome do app e do negócio vêm do `DESIGN.md` e do `CONTEXT.md`. Se nenhum dos dois

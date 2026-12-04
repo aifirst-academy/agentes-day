@@ -52,10 +52,11 @@ O que é só ajuste de visual de algo pronto vai para o `/aifa:repaginar`; o que
 
 O app é feito de peças pequenas que se repetem, como no desenho:
 - `src/componentes/`: as peças de interface reutilizáveis que o desenho repete (Botao, Cartao, Campo, Etiqueta, Menu, EstadoVazio, Confirmar...). Cada uma num arquivo, nome em PascalCase, recebe tudo por props e não busca dados.
-- `src/telas/`: uma tela por arquivo, que só **monta** componentes e liga os dados (`useColecao`). Pedaço de tela que cresce ou se repete vira componente.
+- `src/telas/`: uma tela por arquivo, que só **monta** componentes e liga os dados pelos hooks (`useColecao` e os de `src/hooks/`). Pedaço de tela que cresce ou se repete vira componente.
 - `src/regras.js`: contas e decisões (funções puras, com teste). Nada de conta ou regra de negócio dentro do JSX.
+- `src/hooks/`: os hooks próprios (`useAlgumaCoisa`), um por arquivo. A lógica de estado de uma tela (filtro, busca, formulário, semana atual, carregar e salvar) sai da tela e vira hook: `useFiltroClientes`, `useFormCliente`, `useSemana`. A tela chama o hook e recebe pronto o que mostra e as ações (`const { lista, busca, setBusca } = useFiltroClientes(clientes)`). O hook usa `useColecao` e as funções de `src/regras.js`, sem JSX. Mais de 3 `useState`/`useEffect` numa tela, ou a mesma lógica em duas telas, é sinal de hook.
 - Cores, fonte e espaçamentos do `DESIGN.md` viram variáveis CSS num lugar só (`src/estilo.css`, `:root`); componentes usam as variáveis, nunca a cor escrita na mão. Sem `style={{...}}`, salvo valor que muda em tempo de execução.
-- Boas práticas: componente de função com hooks; estado no menor lugar que precisa dele (sem copiar em dois lugares o que dá para calcular); `key` estável nas listas (o id, nunca o índice); efeito só para falar com fora (dados, navegador); formulário controlado; acessível (botão é `<button>`, campo tem `<label>`, ícone sozinho tem `aria-label`). Arquivo passando de ~150 linhas é sinal para dividir.
+- Boas práticas: componente de função com hooks (os do React e os de `src/hooks/`); estado no menor lugar que precisa dele (sem copiar em dois lugares o que dá para calcular); `key` estável nas listas (o id, nunca o índice); efeito só para falar com fora (dados, navegador); formulário controlado; acessível (botão é `<button>`, campo tem `<label>`, ícone sozinho tem `aria-label`). Arquivo passando de ~150 linhas é sinal para dividir.
 - Antes de criar uma peça, veja se ela já existe em `src/componentes/`: reutilize, não duplique.
 - Nunca deixe texto de exemplo na tela ("[Sua Agência]", "Lorem"): o nome do app e do negócio vêm do `DESIGN.md` e do `CONTEXT.md`.
 
