@@ -48,7 +48,14 @@ Cada critério vira um teste, antes do código:
   teste rápido da função, com datas e valores fixos, nunca "hoje";
 - **lógica de uma tela** (filtrar, buscar, formulário, trocar a semana): teste do
   hook em `src/hooks/`, com `renderHook`, dados fixos e as ações chamadas pelo teste;
-- **tela** (aparece, abre, muda): teste de tela, nos tamanhos que o projeto usa.
+- **tela** (aparece, abre, muda): teste de tela, nos tamanhos que o projeto usa;
+- **fidelidade ao desenho** (tela com desenho): o teste `tests/e2e/fiel-<tela>.spec.js`,
+  escrito a partir da ficha de medidas do passo 4 (leia o desenho antes de escrevê-lo).
+  A 1440×900 e a 430×932, para cada peça da ficha: está visível; tem o texto do
+  desenho; está na mesma ordem e no mesmo lado (compare as posições com
+  `boundingBox`); e tem as medidas do desenho (largura, altura, fonte, peso, espaço,
+  canto, com `getComputedStyle`), com tolerância de 2px. Ache as peças pelo papel e
+  pelo nome (`getByRole`, `getByLabel`, `getByText`), os mesmos `aria-label` do desenho.
 
 Rode e veja falhar. Teste que já nasce verde não prova nada.
 
@@ -69,8 +76,22 @@ O `DESIGN.md` diz onde está o desenho e o nome do arquivo de cada tela.
   "comece por X" ou "use Y" é o caminho: siga, não desista.
 - **Arquivo baixado**: leia o arquivo.
 
-Construa pelo arquivo da tela: tamanho, posição e ordem das peças, textos, resumos
-e estados. O texto do `DESIGN.md` é um resumo e não substitui o desenho.
+**Ficha de medidas.** Com o arquivo aberto, escreva a ficha da tela, no computador
+e no celular: as regiões em ordem (barra lateral, topo, colunas, menu de baixo) e,
+dentro de cada uma, as peças em ordem, com o texto e as medidas que estão escritas
+no desenho (`width`, `height`, `padding`, `gap`, `font-size`, `font-weight`,
+`border-radius`, a cor pela variável). É dela que sai o teste de fidelidade do
+passo 3 e é por ela que se constrói.
+
+**A tela é 100% o desenho.** Mesmas peças, mesma ordem, mesmas medidas, mesmos
+textos, mesmos estados (vazio, erro, atrasado). Nada inventado e nada a mais: o que
+o desenho não mostra, pergunte ou repita o jeito do desenho para a mesma peça. Peça
+do desenho cuja função é de outra tarefa: monte a estrutura da tela igual (colunas,
+ordem) e anote em `Falta:` qual tarefa traz a peça; nunca mude o layout para
+esconder que ela falta. Textos: títulos, botões, rótulos e mensagens são os do desenho, letra por letra;
+o que no desenho é exemplo ("[Sua Agência]", os clientes e valores de mostra) vira
+o nome de verdade (`CONTEXT.md`) e os dados do app, e o teste de fidelidade não
+confere dado de exemplo. O texto do `DESIGN.md` é um resumo e não substitui o desenho.
 
 **Não conseguiu ler depois de seguir esses passos?** Pare antes de construir a
 tela: estado `PRECISA DE VOCÊ`, dizendo o que tentou e o que voltou, e peça o
@@ -97,11 +118,20 @@ Nada de texto de exemplo na tela ("[Sua Agência]", "Lorem", "Nome do app"): o
 nome do app e do negócio vêm do `DESIGN.md` e do `CONTEXT.md`. Se nenhum dos dois
 diz, pergunte uma vez e anote no `CONTEXT.md`.
 
-**Tela com desenho: confira com foto.** Tire foto da tela a 1440 e a 430 de
-largura (Playwright, `page.screenshot` em `test-results/fotos/`, que não vai para
-o git), olhe cada foto ao lado do arquivo da tela no desenho e conserte o que
-estiver diferente: tamanho, posição, ordem, peça ou resumo que falta. Os testes
-dizem se funciona; só a foto diz se está igual ao desenho.
+**Tela com desenho: confira a fidelidade.**
+1. O teste `fiel-<tela>` verde, a 1440 e a 430.
+2. Fotos da tela a 1440×900 e a 430×932 (Playwright, `page.screenshot` em
+   `test-results/fotos/`, que não vai para o git).
+3. **Revisão por outro olhar**: chame um subagente de contexto limpo (ferramenta
+   Agent) só com o link do desenho, o nome do arquivo da tela e o caminho das fotos,
+   sem o seu código nem a sua conclusão, pedindo: "leia o arquivo da tela no desenho
+   (ferramentas de artifact `read_artifact`, `list_files`, `read_file`), olhe as
+   fotos e liste cada diferença: peça que falta ou sobra, ordem, posição, tamanho,
+   texto, cor, estado". Sem a ferramenta Agent, faça você, peça por peça da ficha.
+4. Conserte cada diferença e repita a revisão (até 3 voltas). Diferença que fica
+   vai para `Falta:`, uma por linha.
+
+Os testes de função dizem se funciona; só a fidelidade diz se está igual ao desenho.
 
 O teste não substitui o olho de quem pediu: diga onde clicar e o que tem que
 aparecer, no computador e no celular.
@@ -138,12 +168,13 @@ Estado:    PRONTO | PAROU NO MEIO | PRECISA DE VOCÊ
 Critérios: <k> de <n> funcionando
 Testes:    <comando> → <passou / X falharam>
 Salvo:     sim  (ou: não, e por quê)
-Desenho:   conferido em <arquivo da tela> (foto a 1440 e 430)  |  NÃO conferido (por quê)  |  tela sem desenho
+Desenho:   conferido em <arquivos da tela>: fidelidade <k de n> medidas, revisão <0 diferenças | X diferenças>  |  NÃO conferido (por quê)  |  tela sem desenho
 Confira na tela: <onde clicar e o que tem que aparecer>
 Falta:     <uma linha por pendência, ou "nada">
 ```
 
 **PRONTO exige:** todo critério funcionando, testes verdes, ponto de retorno
-salvo e, se a tela tem desenho, `Desenho: conferido`. Com `Desenho: NÃO conferido`,
-nunca é `PRONTO`. O resto é `PAROU NO MEIO` (em qual critério) ou
+salvo e, se a tela tem desenho, `Desenho: conferido` com a fidelidade toda verde e a
+revisão sem diferenças. Com `Desenho: NÃO conferido` ou diferença sobrando, nunca é
+`PRONTO`. O resto é `PAROU NO MEIO` (em qual critério) ou
 `PRECISA DE VOCÊ` (qual pergunta). Nunca arredonde para cima.

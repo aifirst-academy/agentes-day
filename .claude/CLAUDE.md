@@ -37,7 +37,7 @@ Se ainda não existe `package.json`, o primeiro `/aifa:implementar` monta a base
 
 ## O desenho e o plano
 
-- `DESIGN.md`: as cores, a fonte, os componentes e **o link do desenho** que o aluno aprovou (o `/aifa:design` escreve). Antes de construir uma tela, abra a tela no desenho (link do claude.ai: pelas ferramentas de artifact) e implemente direto, em componentes; siga à risca: cores, espaçamento, hierarquia, estados vazios. **Duas visões de verdade**: computador com barra lateral fixa e conteúdo em várias colunas; celular com navegação embaixo e cartões empilhados. Nunca a coluna do celular centralizada no computador. Sem `DESIGN.md`, faça um visual limpo e avise o aluno.
+- `DESIGN.md`: as cores, a fonte, os componentes e **o link do desenho** que o aluno aprovou (o `/aifa:design` escreve). Antes de construir uma tela, abra a tela no desenho (link do claude.ai: pelas ferramentas de artifact) e implemente direto, em componentes; a tela é **100% o desenho** (mesmas peças, ordem, medidas, textos e estados; nada inventado, nada a mais), com o teste de fidelidade `tests/e2e/fiel-<tela>.spec.js` provando isso (o `/aifa:implementar` diz como). **Duas visões de verdade**: computador com barra lateral fixa e conteúdo em várias colunas; celular com navegação embaixo e cartões empilhados. Nunca a coluna do celular centralizada no computador. Sem `DESIGN.md`, faça um visual limpo e avise o aluno.
 - `PLANO.md`: as decisões do planejamento, o modelo de dados e as tarefas em ordem. O `/aifa:planejar` escreve. Pedido "implementa a tarefa N" = a tarefa N do PLANO, nada além.
 
 ## Ideia nova no meio do caminho
