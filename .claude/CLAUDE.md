@@ -6,7 +6,7 @@ Esta pasta começa **vazia**: só tem o `.claude/` (os comandos `/aifa:` e as tr
 
 ## Stack (decidida: não pergunte)
 
-Vite + React (JavaScript, sem TypeScript), ícones `lucide-react`, fonte Inter. Login e dados no Firebase (Authentication com e-mail e senha, e Google; Cloud Firestore), publicado no Firebase Hosting, plano gratuito Spark: **sem Cloud Functions**, que pedem cartão.
+Vite + React (JavaScript, sem TypeScript), ícones `lucide-react`, fonte Inter. Login e dados no Firebase (Authentication com e-mail e senha, e Google; Cloud Firestore), publicado no Firebase Hosting. Começa no plano gratuito Spark; se o Firebase pedir o plano Blaze (pede cartão), pode subir: o uso deste app fica dentro da cota gratuita e o custo é zero, com um alerta de orçamento de R$ 5 (o `/aifa:last-day` e o `/aifa:ambiente dev` guiam). **Sem Cloud Functions**, mesmo no Blaze.
 
 **O Firebase só é ligado na sexta, pelo `/aifa:last-day`**, que põe o app no ar em **prod** (veja "Ambientes"). Até lá, o app roda em **modo local**: login e dados no navegador (localStorage), atrás da mesma camada de dados que depois fala com o Firebase. Testes: Vitest para as contas (`tests/unit`) e Playwright para a tela (`tests/e2e`), sempre no modo local.
 
@@ -76,7 +76,7 @@ Decidido no planejamento e escrito no `PLANO.md`. Use exatamente os nomes de lá
 5. Quem liga o app para o aluno ver é o `/aifa:local` (servidor em segundo plano, abre o navegador). Fora dele, não rode `npm run dev`. Para conferir a tela, rode o teste de tela. Se a tela do aluno não mudar, diga: "aperte F5; se continuar igual, rode `/aifa:local`".
 6. Pedido pequeno, mudança pequena. Não reescreva o que funciona e não acrescente o que não foi pedido.
 7. **Git só desta pasta.** Antes de qualquer `git commit`, confira com `git rev-parse --show-toplevel`: se a resposta não for esta pasta, NÃO faça commit lá; rode `git init` aqui dentro primeiro. Nunca `git push`.
-8. Nada que custe dinheiro ou peça cartão (Cloud Functions, plano Blaze, API paga de WhatsApp). WhatsApp é sempre um link `wa.me` com a mensagem pronta.
+8. Nada que custe dinheiro: sem Cloud Functions e sem API paga de WhatsApp. O plano Blaze só quando o Firebase pedir, com o uso dentro da cota gratuita (custo zero) e o alerta de orçamento de R$ 5 criado logo depois. WhatsApp é sempre um link `wa.me` com a mensagem pronta.
 9. Termine em até 4 linhas: o que mudou e como conferir na tela. No comando `/aifa:implementar`, o fim é o bloco de resumo dela.
 10. **A segurança (git) trabalha calada até a sexta.** Salve os pontos de retorno sempre, como o loop manda, mas sem explicar git, commit ou ponto de retorno ao aluno: no resumo, só "Salvo: sim". O assunto é apresentado na sexta. Se ele perguntar antes, responda em uma frase ("eu guardo uma cópia de cada passo que funcionou, para a gente poder voltar") e siga.
 11. **Tela com desenho se constrói lendo o arquivo da tela no desenho** (a receita está no passo 4 do `/aifa:implementar`). Nunca construa uma tela de cabeça ou só pelo texto do `DESIGN.md`. Nunca diga "não consegui" sem ter tentado o que a mensagem sugeriu, e conte sempre o que de fato aconteceu (o que tentou e o que voltou): no resumo, `Desenho: NÃO conferido` nunca vem com `PRONTO`.
