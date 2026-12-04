@@ -46,6 +46,8 @@ Cada critério vira um teste, antes do código:
 
 - **conta ou regra** (total, atraso, "não duplica", "não deixa marcar em cima"):
   teste rápido da função, com datas e valores fixos, nunca "hoje";
+- **lógica de uma tela** (filtrar, buscar, formulário, trocar a semana): teste do
+  hook em `src/hooks/`, com `renderHook`, dados fixos e as ações chamadas pelo teste;
 - **tela** (aparece, abre, muda): teste de tela, nos tamanhos que o projeto usa.
 
 Rode e veja falhar. Teste que já nasce verde não prova nada.
