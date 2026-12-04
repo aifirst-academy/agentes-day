@@ -11,7 +11,7 @@ Primeiro veja o que é isso.
 ## A. Se é um desenho pronto (um link do claude.ai, um comando ou texto de handoff, ou um arquivo baixado)
 
 1. Abra o desenho (link: pelas ferramentas de artifact; arquivo: leia onde ele está). **Não copie arquivos de desenho para o projeto**: o desenho mora no link (ou no arquivo), e o `/aifa:implementar` abre de lá na hora de construir cada tela.
-2. Escreva o `DESIGN.md`, curto: no topo, **onde está o desenho** (o link, ou o caminho do arquivo) e "antes de construir uma tela, abra a tela no desenho: ele vale mais que este texto"; depois as cores (com os códigos), a fonte, os espaçamentos, a estrutura no computador e no celular, os **componentes que se repetem** (botão, cartão, campo, etiqueta, menu, estado vazio...) e cada tela em uma linha.
+2. Escreva o `DESIGN.md`, curto: no topo, **onde está o desenho** (o link, ou o caminho do arquivo) e "antes de construir uma tela, abra a tela no desenho: ele vale mais que este texto"; depois as cores (com os códigos), a fonte, os espaçamentos, a estrutura no computador e no celular, os **componentes que se repetem** (botão, cartão, campo, etiqueta, menu, estado vazio...) e cada tela em uma linha, **com o nome do arquivo dela no desenho** (o `/aifa:implementar` lê esse arquivo antes de construir).
 3. Confira numa lista curta: (a) computador; (b) celular; (c) todas as telas do `PLANO.md`; (d) cores e fonte. O que faltar, me diga o que pedir no Design.
 4. Salve um ponto de retorno só com o `DESIGN.md` (regra 10 do `CLAUDE.md`: sem explicar). Não escreva código do app.
 5. Termine com: "Desenho anotado. Próximo passo: `/aifa:implementar` da primeira tarefa."

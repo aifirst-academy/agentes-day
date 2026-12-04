@@ -19,6 +19,7 @@ export const TRAVAS = [
   { id: 'repo-de-fora', nivel: 'trava', texto: 'gravar o ponto de retorno (commit) em outro projeto que não seja esta pasta' },
   { id: 'sem-retorno', nivel: 'trava', texto: 'publicar sem um ponto de retorno salvo' },
   { id: 'sem-teste-vizinho', nivel: 'trava', texto: 'publicar sem o teste que prova que uma conta não vê o dado da outra' },
+  { id: 'arquivo-pelo-terminal', nivel: 'trava', texto: 'gravar arquivo do app pelo terminal (cat >, echo >, tee, sed -i, script): arquivo se grava com a ferramenta de arquivo' },
   { id: 'push', nivel: 'trava', texto: 'mandar o código para fora do computador (git push)' },
   { id: 'gasto', nivel: 'aviso', texto: 'construir sem olhar o gasto do plano: confira com /usage antes de um pedido grande' },
 ]
@@ -48,6 +49,7 @@ export function conferir(comando) {
     return 'Trava: apagar dados. Este comando apaga coisa que não volta. A regra de ouro do projeto não deixa.'
   }
   if (/\bnpm (create|init)\b|create-vite|--overwrite\b/.test(c)) return 'Trava: criar projeto por cima da pasta. npm create, npm init e --overwrite esvaziam a pasta e apagam o .claude. Escreva os arquivos do app um por um e rode npm install.'
+  if (gravaArquivoPeloTerminal(c)) return 'Trava: gravar arquivo pelo terminal. Arquivo do app se cria e se muda com a ferramenta de criar e editar arquivo, um por vez (regra 4 do CLAUDE.md); assim cada mudança aparece para o dono. Só o npm install escreve pelo terminal.'
   if (/\bgit push\b/.test(c)) return 'Trava: git push. O código não sai deste computador durante o curso.'
   if (/\bgit (commit|add)\b/.test(c) && !repositorioDestaPasta()) {
     const topo = git(['rev-parse', '--show-toplevel'])
@@ -65,6 +67,18 @@ export function conferir(comando) {
     }
   }
   return null
+}
+
+// Redirecionar para arquivo (>, >>), heredoc, tee, edição no lugar (sed -i, perl -i) ou script de uma linha que grava.
+// Não conta: > /dev/null, 2>&1, >&2, nem o que está entre aspas (ex.: mensagem de commit).
+export function gravaArquivoPeloTerminal(c) {
+  const semAspas = c.replace(/'[^']*'|"[^"]*"/g, "''")
+  if (/(^|[^0-9&>])>>?\s*(?!&|\/dev\/null\b)[^\s|;&<>]+/.test(semAspas)) return true
+  if (/\b(python3?|node|ruby|perl)\b[^|;&]*<</.test(c)) return true
+  if (/(^|[|;&]\s*)tee\b/.test(semAspas)) return true
+  if (/\bsed\s+(-[a-zA-Z]*i|--in-place)/.test(semAspas) || /\bperl\s+-[a-zA-Z]*i/.test(semAspas)) return true
+  if (/\b(node|python3?|ruby)\s+(-e|-c|--eval)\b/.test(c) && /writeFile|appendFile|createWriteStream|open\([^)]*['"][wa]/.test(c)) return true
+  return false
 }
 
 function assumido(comando) {

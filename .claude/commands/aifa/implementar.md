@@ -56,7 +56,25 @@ O mínimo para os testes passarem, um pedaço por vez, seguindo o desenho e as
 regras do `CLAUDE.md`. Não mexa no que já funciona e não acrescente o que ninguém
 pediu.
 
-Tela com desenho: abra a tela no link do `DESIGN.md` e implemente direto dele.
+**Tela com desenho: leia o arquivo da tela no desenho antes de escrever a tela.**
+O `DESIGN.md` diz onde está o desenho e o nome do arquivo de cada tela.
+
+- **Link do claude.ai**: use as ferramentas de artifact `read_artifact`,
+  `list_files` e `read_file`. Se aparecem só pelo nome (adiadas), carregue as três
+  antes, numa chamada só do ToolSearch (`select:` com os nomes completos delas).
+  Depois: `read_artifact` no link → `list_files` no artifact que ele indicar →
+  `read_file` do arquivo da tela, no computador e no celular. Resposta que diz
+  "comece por X" ou "use Y" é o caminho: siga, não desista.
+- **Arquivo baixado**: leia o arquivo.
+
+Construa pelo arquivo da tela: tamanho, posição e ordem das peças, textos, resumos
+e estados. O texto do `DESIGN.md` é um resumo e não substitui o desenho.
+
+**Não conseguiu ler depois de seguir esses passos?** Pare antes de construir a
+tela: estado `PRECISA DE VOCÊ`, dizendo o que tentou e o que voltou, e peça o
+desenho baixado (no claude.ai, abra o desenho e baixe). Nunca construa a tela de
+cabeça, e nunca diga "não consegui" sem ter tentado o que a mensagem sugeriu.
+
 Monte a tela com os componentes de `src/componentes/` (reutilize o que existe;
 o que o desenho repete e ainda não existe vira componente novo), como manda a
 seção "Componentes (React)" do `CLAUDE.md`.
@@ -74,6 +92,12 @@ demais se conserta agora, sem mudar o que a tela faz.
 Nada de texto de exemplo na tela ("[Sua Agência]", "Lorem", "Nome do app"): o
 nome do app e do negócio vêm do `DESIGN.md` e do `CONTEXT.md`. Se nenhum dos dois
 diz, pergunte uma vez e anote no `CONTEXT.md`.
+
+**Tela com desenho: confira com foto.** Tire foto da tela a 1440 e a 430 de
+largura (Playwright, `page.screenshot` em `test-results/fotos/`, que não vai para
+o git), olhe cada foto ao lado do arquivo da tela no desenho e conserte o que
+estiver diferente: tamanho, posição, ordem, peça ou resumo que falta. Os testes
+dizem se funciona; só a foto diz se está igual ao desenho.
 
 O teste não substitui o olho de quem pediu: diga onde clicar e o que tem que
 aparecer, no computador e no celular.
@@ -94,6 +118,12 @@ deixam parar com critério aberto, e a linha `Falta:` diz qual:
 - **regra do projeto**: pedia algo proibido (custo, cartão, apagar dados, publicar);
 - **decisão de quem pediu**: o critério dá para ler de dois jeitos (diga os dois).
 
+Desenho que não foi lido não é "ambiente": é passo pulado. Volte ao passo 4 e siga
+a receita; se ela não funcionar, o estado é `PRECISA DE VOCÊ`.
+
+Conte o que aconteceu, não o que devia ter acontecido: se construiu só pelo texto
+do `DESIGN.md`, escreva isso; se não tentou, não escreva "não consegui".
+
 "Fica para depois" não é motivo: volte ao passo 4.
 
 O bloco é sempre a última coisa da resposta, mesmo quando deu errado:
@@ -104,10 +134,12 @@ Estado:    PRONTO | PAROU NO MEIO | PRECISA DE VOCÊ
 Critérios: <k> de <n> funcionando
 Testes:    <comando> → <passou / X falharam>
 Salvo:     sim  (ou: não, e por quê)
+Desenho:   conferido em <arquivo da tela> (foto a 1440 e 430)  |  NÃO conferido (por quê)  |  tela sem desenho
 Confira na tela: <onde clicar e o que tem que aparecer>
 Falta:     <uma linha por pendência, ou "nada">
 ```
 
-**PRONTO exige as três coisas:** todo critério funcionando, testes verdes e ponto
-de retorno salvo. O resto é `PAROU NO MEIO` (em qual critério) ou
+**PRONTO exige:** todo critério funcionando, testes verdes, ponto de retorno
+salvo e, se a tela tem desenho, `Desenho: conferido`. Com `Desenho: NÃO conferido`,
+nunca é `PRONTO`. O resto é `PAROU NO MEIO` (em qual critério) ou
 `PRECISA DE VOCÊ` (qual pergunta). Nunca arredonde para cima.
