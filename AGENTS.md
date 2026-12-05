@@ -24,7 +24,7 @@ No Claude Code elas bloqueiam sozinhas (hook em `.claude/settings.json`). **No C
 | `/aifa:criterios` | `$aifa-criterios` | Escreve os critérios de aceite (o que o app tem que fazer) no CRITERIOS.md |
 | `/aifa:design` | `$aifa-design` | Desenho das telas - pergunta a cara do app, desenha as telas do plano (computador e celular), pede aprovação e anota o link no DESIGN.md |
 | `/aifa:implementar` | `$aifa-implementar` | Constrói uma tarefa seguindo o loop: entender, combinar o pronto, testar antes, construir, conferir, salvar e resumir |
-| `/aifa:last-day` | `$aifa-last-day` | Sexta (last day) - tira o app do local e põe no ar (prod), configurando tudo com você passo a passo |
+| `/aifa:last-day` | `$aifa-last-day` | Sexta (last day) - tira o app do local e põe no ar (prod); você configura tudo pelo terminal e eu só clico onde precisa |
 | `/aifa:ligar-nuvem` | `$aifa-ligar-nuvem` | Cola a configuração de um projeto Firebase (prod ou dev) no app |
 | `/aifa:local` | `$aifa-local` | Abre o app no seu computador (e no celular, na mesma rede) - liga o servidor local e abre o navegador |
 | `/aifa:nao-mudou` | `$aifa-nao-mudou` | A tela não mudou depois do pedido? Descobre por quê |

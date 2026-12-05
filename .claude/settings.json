@@ -44,7 +44,16 @@
       "Bash(git diff --no-index:*)",
       "Bash(git clone --depth 1 https://github.com/aifirst-academy/agentes-day .aifa-update)",
       "Bash(git -C .aifa-update:*)",
-      "Bash(node .claude/aifa-comum/instalar.mjs:*)"
+      "Bash(node .claude/aifa-comum/instalar.mjs:*)",
+      "Bash(npm install -D firebase-tools:*)",
+      "Bash(npx firebase-tools --version)",
+      "Bash(npx firebase-tools login:*)",
+      "Bash(npx firebase-tools projects:create:*)",
+      "Bash(npx firebase-tools apps:create:*)",
+      "Bash(npx firebase-tools apps:list:*)",
+      "Bash(npx firebase-tools apps:sdkconfig:*)",
+      "Bash(npx firebase-tools firestore:databases:create:*)",
+      "Bash(npx firebase-tools firestore:databases:list:*)"
     ],
     "deny": [
       "Read(./node_modules/**)",
@@ -67,7 +76,11 @@
       "Bash(sed -i:*)",
       "Bash(python:*)",
       "Bash(python3:*)",
-      "Bash(perl:*)"
+      "Bash(perl:*)",
+      "Bash(npx firebase-tools projects:delete:*)",
+      "Bash(npx firebase-tools firestore:delete:*)",
+      "Bash(npx firebase-tools hosting:disable:*)",
+      "Bash(npx firebase-tools apps:delete:*)"
     ]
   },
   "hooks": {

@@ -1,13 +1,13 @@
 ---
 name: aifa-last-day
-description: "Sexta (last day) - tira o app do local e põe no ar (prod), configurando tudo com você passo a passo (AI First Day; no Claude Code é /aifa:last-day)"
+description: "Sexta (last day) - tira o app do local e põe no ar (prod); você configura tudo pelo terminal e eu só clico onde precisa (AI First Day; no Claude Code é /aifa:last-day)"
 ---
 
 # aifa-last-day
 
 <!-- gerado por .claude/aifa-comum/instalar.mjs a partir de .claude/commands/aifa/last-day.md. Não edite aqui: edite o original e rode o instalador de novo. -->
 
-O que a pessoa escreveu depois de `$aifa-last-day` é o pedido (o `$ARGUMENTS` do fluxo; vazio se ela não escreveu nada).
+O que a pessoa escreveu depois de `$aifa-last-day` é o pedido (o `$ARGUMENTS` do fluxo; vazio se ela não escreveu nada). Pedido esperado: (nada: Firebase, o recomendado) ou servidor (o app no meu servidor, por SSH).
 
 1. Ache a raiz do projeto: a pasta que tem `.claude/commands/aifa/` e `.agents/skills/` (esta skill está em `.agents/skills/aifa-last-day/`, três pastas abaixo dela). Os caminhos abaixo são relativos a essa raiz.
 2. Leia inteiros `.claude/commands/aifa/last-day.md` (o fluxo) e `.claude/CLAUDE.md` (as regras do projeto, que valem em toda tarefa) e siga o fluxo com as adaptações abaixo.
